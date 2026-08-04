@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Sixty-Four Squares — The Art of Chess</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="brand"><span class="brand-glyph"></span> The Sixty-Four Squares</a>
+  <div class="nav-links">
+    <a class="nav-link" href="#benefits">Benefits</a>
+    <a class="nav-link" href="#gallery">Gallery</a>
+    <span id="nav-auth-slot"></span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <span class="hero-eyebrow">A game of sixty-four squares</span>
+    <h1>Every game is a <em>quiet war</em>,<br>fought in silence.</h1>
+    <p>Chess has outlived empires. Two colors, sixty-four squares, and a discipline
+      of thought that has shaped strategists, artists, and thinkers for over a
+      thousand years. This is a small tribute to its beauty — and to what it
+      teaches the mind that plays it.</p>
+    <div class="hero-actions">
+      <a href="#benefits" class="btn btn--solid">Discover the benefits</a>
+      <a href="#gallery" class="btn btn--ghost">See the gallery</a>
+    </div>
+  </div>
+  <div id="hero-board" class="board" aria-hidden="true"></div>
+</header>
+
+<div class="board-rule" id="rule-1"></div>
+
+<section id="benefits" class="section--dark">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Why play</span>
+      <h2>What the board teaches</h2>
+      <p class="grey">Each piece moves differently — and trains a different part of the mind.</p>
+    </div>
+    <div class="benefits-grid">
+      <article class="benefit-card">
+        <span class="benefit-glyph">♞</span>
+        <h3>Sharper memory</h3>
+        <p>Tracking piece positions, patterns, and past games strengthens both
+          working and long-term memory over time.</p>
+      </article>
+      <article class="benefit-card">
+        <span class="benefit-glyph">♛</span>
+        <h3>Strategic thinking</h3>
+        <p>Every move asks you to weigh options several steps ahead — a habit
+          of mind that carries well beyond the board.</p>
+      </article>
+      <article class="benefit-card">
+        <span class="benefit-glyph">♝</span>
+        <h3>Patience</h3>
+        <p>Good positions are built slowly. Chess rewards restraint over
+          impulse, again and again.</p>
+      </article>
+      <article class="benefit-card">
+        <span class="benefit-glyph">♜</span>
+        <h3>Discipline</h3>
+        <p>One careless move can undo an hour of good play — a quiet lesson
+          in consequence and care.</p>
+      </article>
+      <article class="benefit-card">
+        <span class="benefit-glyph">♚</span>
+        <h3>Foresight</h3>
+        <p>Reading an opponent's plan and preparing for it builds the kind of
+          foresight useful far from the board.</p>
+      </article>
+      <article class="benefit-card">
+        <span class="benefit-glyph">♟</span>
+        <h3>Creativity</h3>
+        <p>With infinite possible games, chess is as much an art of
+          imagination as it is a science of calculation.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="board-rule" id="rule-2"></div>
+
+<section id="gallery">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">The art of the game</span>
+      <h2>Gallery</h2>
+      <p>A collection of chess in black and white, curated from the archive.</p>
+    </div>
+    <p id="gallery-empty" class="muted" style="display:none;">The gallery is still being set up — check back soon.</p>
+    <div id="gallery-grid" class="gallery-grid"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p>The Sixty-Four Squares — a small tribute to the game.</p>
+</footer>
+
+<script>
+  // Build the hero board (8x8) and the two divider rules purely on the client.
+  function buildBoard(el, size) {
+    const knightIndex = Math.floor(Math.random() * (size * size));
+    for (let i = 0; i < size * size; i++) {
+      const sq = document.createElement("div");
+      const row = Math.floor(i / size);
+      const col = i % size;
+      if ((row + col) % 2 === 1) sq.classList.add("dark");
+      if (i === knightIndex && sq.classList.contains("dark")) sq.classList.add("knight");
+      el.appendChild(sq);
+    }
+  }
+  buildBoard(document.getElementById("hero-board"), 8);
+
+  function buildRule(id, count) {
+    const el = document.getElementById(id);
+    for (let i = 0; i < count; i++) el.appendChild(document.createElement("span"));
+  }
+  buildRule("rule-1", 40);
+  buildRule("rule-2", 40);
+</script>
+<script type="module" src="js/nav.js"></script>
+<script type="module" src="js/gallery.js"></script>
+</body>
+</html>
